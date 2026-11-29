@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мода — Интернет-магазин одежды</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #cart-panel { transition: transform 0.3s ease; }
+    #cart-panel.hidden-panel { transform: translateX(100%); }
+    #overlay.hidden { display: none; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col overflow-x-hidden">
+
+  <header class="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="text-2xl font-bold tracking-tight">
+        <span class="text-indigo-600">М</span>ода
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
+        <a href="#catalog" class="hover:text-indigo-600 transition">Каталог</a>
+        <a href="delivery.html" class="hover:text-indigo-600 transition">Доставка</a>
+        <a href="contacts.html" class="hover:text-indigo-600 transition">Контакты</a>
+      </nav>
+      <button id="cart-btn"
+              class="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <span class="hidden sm:inline">Корзина</span>
+        <span id="cart-count"
+              class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-xs flex items-center justify-center">
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <section class="bg-gradient-to-br from-indigo-50 via-white to-rose-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          Новая коллекция <span class="text-indigo-600">осень-зима</span>
+        </h1>
+        <p class="text-gray-600 text-lg mb-6 max-w-md">
+          Стильная одежда, обувь и аксессуары от лучших брендов.
+          Бесплатная доставка от 5000 ₽.
+        </p>
+        <a href="#catalog"
+           class="inline-block px-6 py-3 rounded-lg bg-gray-900 text-white font-medium hover:bg-gray-800 transition">
+          Смотреть коллекцию →
+        </a>
+      </div>
+      <div class="hidden md:block">
+        <img src="images/hero.png.jpg"
+             alt="Модная коллекция"
+             class="rounded-2xl shadow-xl w-full h-80 object-cover">
+      </div>
+    </div>
+  </section>
+
+  <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <h2 class="text-2xl font-bold mb-6">Каталог</h2>
+
+    <div id="categories" class="flex flex-wrap gap-2 mb-6">
+      <button data-category="womens-dresses"
+              class="cat-btn px-4 py-2 rounded-full text-sm font-medium bg-indigo-600 text-white">
+        Женское
+      </button>
+      <button data-category="mens-shirts"
+              class="cat-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 transition">
+        Мужское
+      </button>
+      <button data-category="mens-shoes"
+              class="cat-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 transition">
+        Обувь
+      </button>
+      <!-- Остальные кнопки категорий -->
+      <button data-category="womens-bags"
+              class="cat-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 transition">
+        Сумки
+      </button>
+      <button data-category="womens-jewellery"
+              class="cat-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 transition">
+        Украшения
+      </button>
+      <button data-category="sunglasses"
+              class="cat-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 transition">
+        Очки
+      </button>
+    </div>
+
+    <!-- Фильтры -->
+    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6 flex flex-col sm:flex-row gap-4 sm:items-center">
+      <div class="flex items-center gap-2">
+        <label for="sort" class="text-sm text-gray-600">Сортировка:</label>
+        <select id="sort"
+                class="px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена ↑</option>
+          <option value="price-desc">Цена ↓</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2 flex-1">
+        <label for="max-price" class="text-sm text-gray-600 whitespace-nowrap">
+          Макс. цена: <span id="max-price-value" class="font-semibold text-gray-900">10000</span> ₽
+        </label>
+        <input id="max-price" type="range" min="0" max="10000" value="10000" step="100"
+               class="flex-1 accent-indigo-600">
+      </div>
+    </div>
+
+    <!-- Сетка товаров -->
+    <div id="grid"
+         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <p class="col-span-full text-center text-gray-500 py-12">
+        Загрузка товаров…
+      </p>
+    </div>
+
+    <p id="error" class="hidden text-center text-rose-600 py-8"></p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-gray-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm text-gray-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2025 Мода. Все права защищены.</span>
+      <span>Учебный проект: Собственная коллекция</span>
+    </div>
+  </footer>
+
+  <!-- ОВЕРЛЕЙ -->
+  <div id="overlay" class="hidden fixed inset-0 bg-black/40 z-40"></div>
+
+  <!-- КОРЗИНА -->
+  <aside id="cart-panel"
+         class="hidden-panel fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 shadow-2xl flex flex-col">
+
+    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+      <h3 class="text-lg font-bold">Корзина</h3>
+      <button id="cart-close"
+              class="p-2 rounded-lg hover:bg-gray-100 transition"
+              aria-label="Закрыть корзину">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <p class="text-center text-gray-400 text-sm py-8">Корзина пуста</p>
+    </div>
+
+    <div class="border-t border-gray-200 p-4 space-y-3">
+      <div class="flex justify-between text-base font-semibold">
+        <span>Итого:</span>
+        <span id="cart-total">0 $</span>
+      </div>
+      <button id="checkout"
+              class="w-full py-3 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition">
+        Оформить заказ
+      </button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

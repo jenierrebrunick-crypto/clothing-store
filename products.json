@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "title": "Классическая белая футболка",
+    "brand": "Basic Wear",
+    "price": 1300,
+    "rating": 0,
+    "discountPercentage": 0,
+    "thumbnail": "images/shirt.jpg.webp",
+    "category": "mens-shirts"
+  },
+  {
+    "id": 2,
+    "title": "Худи чёрное",
+    "brand": "Elegance",
+    "price": 2600,
+    "rating": 0,
+    "discountPercentage": 0,
+    "thumbnail": "images/hoodies.jpg.webp",
+    "category": "womens-dresses"
+  }
+]
