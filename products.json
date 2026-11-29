@@ -6,7 +6,7 @@
     "price": 1300,
     "rating": 0,
     "discountPercentage": 0,
-    "thumbnail": "images/shirt.jpg.webp",
+    "thumbnail": "images/shirt.webp",
     "category": "mens-shirts"
   },
   {
@@ -16,7 +16,7 @@
     "price": 2600,
     "rating": 0,
     "discountPercentage": 0,
-    "thumbnail": "images/hoodies.jpg.webp",
+    "thumbnail": "images/hoodies.webp",
     "category": "womens-dresses"
   }
 ]
