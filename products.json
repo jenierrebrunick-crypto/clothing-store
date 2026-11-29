@@ -19,4 +19,18 @@
     "thumbnail": "images/hoodies.webp",
     "category": "womens-dresses"
   }
+{
+  "id": 100,
+  "name": "Стильные очки Gucci",
+  "price": 1900,
+  "category": "glasses",
+  "image": "images/glasses.webp"
+},
+{
+  "id": 101,
+  "name": "Кожаные ботинки Timberland",
+  "price": 4100,
+  "category": "shoes",
+  "image": "images/boots.jpg"
+}
 ]
