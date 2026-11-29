@@ -21,16 +21,22 @@
   },
 {
   "id": 100,
-  "name": "Стильные очки Gucci",
+  "title": "Стильные очки Gucci",
+  "brand": "Gucci",
   "price": 1900,
-  "category": "glasses",
-  "image": "images/glasses.webp"
+  "rating": 0,
+  "discountPercentage": 0,
+  "thumbnail": "images/glasses.webp",
+  "category": "glasses"
 },
 {
   "id": 101,
-  "name": "Кожаные ботинки Timberland",
+  "title": "Кожаные ботинки Timberland",
+  "brand": "Timberland",
   "price": 4100,
-  "category": "shoes",
-  "image": "images/boots.jpg"
+  "rating": 0,
+  "discountPercentage": 0,
+  "thumbnail": "images/boots.jpg",
+  "category": "shoes"
 }
 ]
