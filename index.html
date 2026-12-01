@@ -273,5 +273,43 @@
         }
     }
 </script>
+  <!-- Скрытый блок для Google Translate -->
+<div id="google_translate_element" style="display:none;"></div>
+
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'ru',
+            includedLanguages: 'en,ru',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+
+    // Функция, которая срабатывает при нажатии на кнопки RU/EN
+    function translatePage(lang) {
+        // Ищем выпадающий список, который создает Google
+        var selectField = document.querySelector('.goog-te-combo');
+        
+        if (selectField) {
+            // Меняем язык
+            selectField.value = lang;
+            // Сообщаем Google, что язык изменен
+            selectField.dispatchEvent(new Event('change'));
+        } else {
+            // Если скрипт еще не загрузился, пробуем через секунду
+            setTimeout(function() {
+                var selectFieldRetry = document.querySelector('.goog-te-combo');
+                if (selectFieldRetry) {
+                    selectFieldRetry.value = lang;
+                    selectFieldRetry.dispatchEvent(new Event('change'));
+                }
+            }, 1000);
+        }
+    }
+</script>
+
+<!-- Подключаем сам переводчик Google -->
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
