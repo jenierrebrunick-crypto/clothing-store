@@ -251,38 +251,4 @@
 
   <script src="app.js"></script>
 </body>
- <div id="orderForm">
-<script>
-document.getElementById('orderForm').addEventListener('submit', function(e) {
-    e.preventDefault(); // Останавливаем перезагрузку страницы
-
-    // Меняем текст на кнопке, чтобы человек понял, что идет загрузка
-    document.getElementById('btnText').innerText = 'Отправляем...';
-
-    // Получаем данные из формы
-    const name = document.getElementById('clientName').value;
-    const phone = document.getElementById('clientPhone').value;
-    const address = document.getElementById('clientAddress').value;
-
-    // ВСТАВЬТЕ СЮДА ВАШИ ДАННЫЕ ИЗ ШАГОВ 1 И 2
-    const botToken = 'ВАШ_ТОКЕН_ИЗ_BOTFATHER'; 
-    const chatId = 'ВАШ_CHAT_ID_ИЗ_USERINFOBOT';
-
-    // Формируем текст сообщения
-    const text = `🛍 Новый заказ!\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n📍 Адрес: ${address}`;
-
-    // Отправляем запрос в Telegram API
-    const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
-
-    fetch(url)
-        .then(response => {
-            // После успешной отправки (или даже если Telegram не ответил) перекидываем на страницу спасибо
-            window.location.href = 'thanks.html';
-        })
-        .catch(error => {
-            console.error('Ошибка:', error);
-            // В случае ошибки всё равно перекидываем (чтобы клиент не завис)
-            window.location.href = 'thanks.html';
-        });
-});
-</script>
+</html>
