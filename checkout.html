@@ -53,8 +53,8 @@
             const address = document.getElementById('clientAddress').value;
 
             // ВСТАВЬТЕ СЮДА ВАШИ ТОКЕН И CHAT_ID
-            const botToken = 'ВАШ_ТОКЕН_ИЗ_BOTFATHER'; 
-            const chatId = 'ВАШ_CHAT_ID_ИЗ_USERINFOBOT';
+            const botToken = '8873708132:AAFhGaCA46GmlnLAydiDgbPMHwpWEtqG3PA'; 
+            const chatId = '1401646400';
 
             const text = `🛍 Новый заказ!\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n📍 Адрес: ${address}`;
             const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
