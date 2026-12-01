@@ -248,7 +248,24 @@
       </button>
     </div>
   </aside>
-
   <script src="app.js"></script>
+  <script>
+    function checkCartAndGo() {
+        // Находим блок с товарами в корзине
+        const cartItems = document.getElementById('cart-items');
+        
+        // Проверяем, есть ли там текст "Корзина пуста" (или можно проверить сумму)
+        // Также проверяем общую сумму (на случай, если текст не сработает)
+        const totalText = document.getElementById('cart-total').innerText;
+        
+        if (cartItems.innerText.includes('Корзина пуста') || totalText === '0 $' || totalText === '0 ₽' || totalText === '0') {
+            // Если корзина пуста, показываем сообщение и никуда не переходим
+            alert('Ваша корзина пуста! Пожалуйста, добавьте товары перед оформлением заказа.');
+        } else {
+            // Если товары есть, переходим на страницу оформления
+            window.location.href = 'checkout.html';
+        }
+    }
+</script>
 </body>
 </html>
