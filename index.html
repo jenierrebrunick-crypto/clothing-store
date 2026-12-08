@@ -26,11 +26,11 @@
         <span class="text-indigo-600">C</span>lothing-store 
       </a>
       <nav class="flex md:flex items-center gap-6 text-sm font-medium text-gray-700">
-        <a href="#catalog" class="hover:text-indigo-600 transition">Каталог</a>
-        <a href="delivery.html" class="hover:text-indigo-600 transition">Доставка</a>
-        <a href="contacts.html" class="hover:text-indigo-600 transition">Контакты</a>
-      </nav>
-      <button id="cart-btn"
+    <a href="#catalog" data-lang="catalog" class="hover:text-indigo-600 transition">Каталог</a>
+    <a href="delivery.html" data-lang="delivery" class="hover:text-indigo-600 transition">Доставка</a>
+    <a href="contacts.html" data-lang="contacts" class="hover:text-indigo-600 transition">Контакты</a>
+</nav>
+   <button id="cart-btn"
     class="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
         stroke="currentColor" stroke-width="2">
@@ -268,4 +268,29 @@
     <a href="https://translate.google.com/translate?sl=ru&tl=en&u=https://jenierrerbrunick-crypto.github.io/clothing-store/index.html#catalog" target="_blank" class="text-gray-500 hover:text-indigo-600 transition">EN</a>
 </div>
 </body>
+  <script>
+const translations = {
+  ru: {
+    catalog: "Каталог",
+    delivery: "Доставка",
+    contacts: "Контакты",
+    cart: "Корзина"
+  },
+  en: {
+    catalog: "Catalog",
+    delivery: "Delivery",
+    contacts: "Contacts",
+    cart: "Cart"
+  }
+};
+
+function translatePage(lang) {
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    const key = el.getAttribute('data-lang');
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+</script>
 </html>
