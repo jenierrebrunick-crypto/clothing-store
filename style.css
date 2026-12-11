@@ -1,0 +1,19 @@
+/* Подключаем Unbounded и Inter из Google Fonts */
+@import url('https://googleapis.com');
+
+/* Основной текст сайта */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Заголовки, логотип и цены */
+h1, h2, h3, .logo, .hero-title, .price {
+  font-family: 'Unbounded', sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+/* Кнопки и поля ввода */
+button, input, select, textarea {
+  font-family: inherit !important;
+}
